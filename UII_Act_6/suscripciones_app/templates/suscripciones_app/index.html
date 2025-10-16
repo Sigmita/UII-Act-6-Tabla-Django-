@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suscripciones Netflix</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        h1 {
+            color: #e50914; /* Rojo de Netflix */
+            text-align: center;
+        }
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #333;
+            color: #fff;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .no-suscripciones {
+            text-align: center;
+            margin-top: 30px;
+            font-style: italic;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lista de Suscripciones Netflix</h1>
+
+    {% if suscripciones %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Suscripción</th>
+                    <th>ID Usuario</th>
+                    <th>Fecha de Inicio</th>
+                    <th>Método de Pago</th>
+                    <th>Costo Mensual</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for suscripcion in suscripciones %}
+                    <tr>
+                        <td>{{ suscripcion.id_suscripcion }}</td>
+                        <td>{{ suscripcion.id_usuario }}</td>
+                        <td>{{ suscripcion.fecha_inicio }}</td>
+                        <td>{{ suscripcion.metodo_pago }}</td>
+                        <td>${{ suscripcion.costo_mensual }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="no-suscripciones">No hay suscripciones registradas aún.</p>
+    {% endif %}
+</body>
+</html>
